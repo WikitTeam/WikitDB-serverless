@@ -36,8 +36,8 @@ async function handler(req, res) {
                 const variables = { wiki: [actualWikiName], page: currentPage, pageSize };
                 let queryStr;
                 if (keyword) {
-                    queryStr = `query($wiki: [String!]!, $title: String, $page: Int, $pageSize: Int) { articles(wiki: $wiki, title: $title, page: $page, pageSize: $pageSize) { nodes { title page wiki rating created_at } pageInfo { total } } }`;
-                    variables.title = `%${keyword}%`;
+                    queryStr = `query($wiki: [String!]!, $titleKeyword: String, $page: Int, $pageSize: Int) { articles(wiki: $wiki, titleKeyword: $titleKeyword, page: $page, pageSize: $pageSize) { nodes { title page wiki rating created_at } pageInfo { total } } }`;
+                    variables.titleKeyword = keyword;
                 } else {
                     queryStr = `query($wiki: [String!]!, $page: Int, $pageSize: Int) { articles(wiki: $wiki, page: $page, pageSize: $pageSize) { nodes { title page wiki rating created_at } pageInfo { total } } }`;
                 }
