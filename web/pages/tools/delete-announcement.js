@@ -68,7 +68,8 @@ const DeleteAnnouncement = ({ sites: wikis }) => {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        query: `query { articles(wiki: "${actualWikiName}", category: "deleted", pageSize: 50) { nodes { title page rating author created_at } } }`
+                        query: `query($wiki: [String!]!) { articles(wiki: $wiki, category: "deleted", pageSize: 50) { nodes { title page rating author created_at } } }`,
+                        variables: { wiki: [actualWikiName] }
                     }),
                     cache: 'no-store'
                 });
@@ -171,7 +172,8 @@ const DeleteAnnouncement = ({ sites: wikis }) => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    query: `query { articles(wiki: "${actualWikiName}", includeTags: ["${tagInput.trim()}"], pageSize: 500) { nodes { title page rating author created_at } } }`
+                    query: `query($wiki: [String!]!, $includeTags: [String!]!) { articles(wiki: $wiki, includeTags: $includeTags, pageSize: 500) { nodes { title page rating author created_at } } }`,
+                    variables: { wiki: [actualWikiName], includeTags: [tagInput.trim()] }
                 })
             });
             
